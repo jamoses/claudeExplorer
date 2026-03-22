@@ -30,6 +30,13 @@ struct ExportedMemories: Codable {
         case projectMemories = "project_memories"
         case accountUuid = "account_uuid"
     }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        conversationsMemory = try c.decode(String.self, forKey: .conversationsMemory)
+        accountUuid = try c.decode(String.self, forKey: .accountUuid)
+        projectMemories = try c.decodeIfPresent([String: String].self, forKey: .projectMemories) ?? [:]
+    }
 }
 
 // MARK: - Projects
